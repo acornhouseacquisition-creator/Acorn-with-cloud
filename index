@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acorn House Acquisition — Sell Your House Fast, As-Is</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #fff;
+  color: #111;
+  overflow-x: hidden;
+}
+
+/* ===== VARIABLES ===== */
+:root {
+  --gold: #f4b400;
+  --gold-dark: #d49d00;
+  --gold-light: #ffd84d;
+  --black: #0a0a0a;
+  --black-mid: #111;
+  --black-soft: #1a1a1a;
+  --white: #ffffff;
+  --gray-light: #f5f5f5;
+  --gray-mid: #e8e8e8;
+  --text-muted: #666;
+  --text-light: #999;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --shadow: 0 4px 20px rgba(0,0,0,0.08);
+  --shadow-lg: 0 12px 48px rgba(0,0,0,0.14);
+}
+
+/* ===== PAGE VISIBILITY (for SPA nav) ===== */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ===== NAV ===== */
+nav {
+  position: sticky; top: 0; z-index: 200;
+  background: var(--white);
+  border-bottom: 2px solid var(--gold);
+  padding: 0 5%;
+}
+.nav-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 70px;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 12px;
+  text-decoration: none; cursor: pointer;
+}
+.nav-logo-icon {
+  width: 38px; height: 38px;
+  background: var(--gold);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+}
+.nav-logo-text {
+  font-family: 'Fraunces', serif;
+  font-size: 18px; font-weight: 700;
+  color: var(--black);
+  line-height: 1.1;
+}
+.nav-logo-text span { display: block; font-size: 11px; font-weight: 400; color: var(--text-muted); font-family: 'DM Sans', sans-serif; }
+.nav-right { display: flex; align-items: center; gap: 20px; }
+.nav-phone {
+  font-size: 14px; font-weight: 600; color: var(--black);
+  text-decoration: none;
+  display: flex; align-items: center; gap: 6px;
+}
+.nav-phone:hover { color: var(--gold-dark); }
+.nav-cta {
+  background: var(--gold);
+  color: var(--black);
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-size: 14px; font-weight: 700;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif;
+}
+.nav-cta:hover { background: var(--gold-dark); transform: translateY(-1px); }
+
+/* ===== HERO ===== */
+.hero {
+  background: var(--black);
+  padding: 80px 5% 70px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: 0; right: 0;
+  width: 55%; height: 100%;
+  background: linear-gradient(135deg, var(--gold) 0%, #e6a800 100%);
+  clip-path: polygon(12% 0%, 100% 0%, 100% 100%, 0% 100%);
+  opacity: 0.97;
+}
+.hero-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 60px; align-items: center;
+  position: relative; z-index: 2;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(244,180,0,0.15);
+  border: 1px solid rgba(244,180,0,0.4);
+  color: var(--gold);
+  padding: 6px 14px; border-radius: 100px;
+  font-size: 13px; font-weight: 600;
+  margin-bottom: 24px; letter-spacing: 0.4px;
+}
+.hero-badge-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+.hero h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(36px, 4.5vw, 60px);
+  color: var(--white);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 22px;
+  letter-spacing: -1px;
+}
+.hero h1 .accent { color: var(--gold); }
+.hero-sub {
+  font-size: 18px; color: rgba(255,255,255,0.7);
+  font-weight: 300; line-height: 1.65;
+  margin-bottom: 32px; max-width: 480px;
+}
+.hero-checks { margin-bottom: 36px; }
+.hero-check {
+  display: flex; align-items: center; gap: 10px;
+  color: rgba(255,255,255,0.9);
+  font-size: 15px; font-weight: 500;
+  margin-bottom: 10px;
+}
+.hero-check-icon {
+  width: 22px; height: 22px;
+  background: var(--gold); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; flex-shrink: 0; color: var(--black); font-weight: 900;
+}
+.hero-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.btn-hero-primary {
+  background: var(--gold);
+  color: var(--black);
+  padding: 16px 32px; border-radius: 10px;
+  font-size: 16px; font-weight: 700;
+  text-decoration: none; border: none; cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s;
+  box-shadow: 0 4px 20px rgba(244,180,0,0.5);
+}
+.btn-hero-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(244,180,0,0.5); }
+.btn-hero-ghost {
+  color: rgba(255,255,255,0.8); font-size: 15px;
+  text-decoration: none; font-weight: 500;
+  display: flex; align-items: center; gap: 8px;
+  padding: 16px 0;
+}
+.btn-hero-ghost:hover { color: white; }
+
+/* HERO FORM */
+.hero-form-side { position: relative; z-index: 2; }
+.hero-form-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 36px 32px;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.35);
+  border-top: 5px solid var(--gold);
+}
+.form-title {
+  font-family: 'Fraunces', serif;
+  font-size: 24px; font-weight: 700;
+  color: var(--black); margin-bottom: 6px;
+}
+.form-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 24px; }
+.form-disclaimer { font-size: 12px; color: var(--text-light); text-align: center; margin-top: 14px; line-height: 1.5; }
+
+/* Hero testimonial */
+.hero-testimonial {
+  margin-top: 36px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 10px; padding: 18px 20px;
+  max-width: 480px;
+}
+.hero-testimonial p { font-size: 14px; color: rgba(255,255,255,0.8); font-style: italic; margin-bottom: 8px; }
+.hero-testimonial span { font-size: 12px; color: rgba(255,255,255,0.45); }
+
+/* ===== TRUST BAR ===== */
+.trust-bar {
+  background: var(--gold);
+  padding: 18px 5%;
+}
+.trust-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: center;
+  gap: 40px; flex-wrap: wrap;
+}
+.trust-item {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 14px; font-weight: 600; color: var(--black);
+}
+.trust-divider { width: 1px; height: 20px; background: rgba(0,0,0,0.2); }
+
+/* ===== SECTIONS ===== */
+section { padding: 90px 5%; }
+.container { max-width: 1200px; margin: 0 auto; }
+.section-eyebrow {
+  display: inline-block;
+  font-size: 12px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--gold-dark);
+  margin-bottom: 14px;
+}
+.section-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(28px, 3.5vw, 46px);
+  color: var(--black); font-weight: 700;
+  line-height: 1.15; margin-bottom: 18px;
+  letter-spacing: -0.5px;
+}
+.section-sub {
+  font-size: 17px; color: var(--text-muted);
+  font-weight: 300; max-width: 580px; line-height: 1.7;
+}
+
+/* ===== HOW IT WORKS ===== */
+.how-bg { background: var(--white); }
+.steps-row {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 0; margin-top: 60px;
+  border: 1.5px solid var(--gray-mid);
+  border-radius: var(--radius-lg); overflow: hidden;
+}
+.step {
+  padding: 40px 36px;
+  border-right: 1.5px solid var(--gray-mid);
+  position: relative;
+  background: var(--white);
+  transition: background 0.2s;
+}
+.step:last-child { border-right: none; }
+.step:hover { background: #fffbee; }
+.step-num {
+  font-family: 'Fraunces', serif;
+  font-size: 80px; font-weight: 900;
+  color: #f0f0f0; line-height: 1;
+  margin-bottom: 16px; display: block;
+}
+.step h3 { font-family: 'Fraunces', serif; font-size: 22px; color: var(--black); margin-bottom: 12px; }
+.step p { font-size: 15px; color: var(--text-muted); line-height: 1.7; }
+.step-badge {
+  position: absolute; top: 20px; right: 20px;
+  background: var(--gold); color: var(--black);
+  font-size: 11px; font-weight: 700; padding: 4px 12px;
+  border-radius: 100px; letter-spacing: 0.5px;
+}
+.how-trust {
+  margin-top: 40px; padding: 24px 32px;
+  background: var(--gray-light); border-radius: var(--radius);
+  text-align: center;
+}
+.how-trust p { font-size: 15px; color: var(--text-muted); line-height: 1.6; }
+.how-cta { text-align: center; margin-top: 40px; }
+
+/* ===== FLIP CARDS ===== */
+.cards-bg { background: var(--gray-light); }
+.flip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px; margin-top: 56px;
+}
+.flip-card { perspective: 1000px; cursor: pointer; height: 280px; }
+.flip-inner {
+  position: relative; width: 100%; height: 100%;
+  transition: transform 0.6s cubic-bezier(0.4,0.2,0.2,1);
+  transform-style: preserve-3d;
+}
+.flip-card.flip .flip-inner { transform: rotateY(180deg); }
+.flip-front, .flip-back {
+  position: absolute; width: 100%; height: 100%;
+  border-radius: var(--radius-lg);
+  backface-visibility: hidden;
+  overflow: hidden;
+}
+.flip-front { background: var(--white); box-shadow: var(--shadow); }
+.flip-front .img { height: 140px; background: #ddd; background-size: cover; background-position: center; }
+.flip-front .content { padding: 16px 18px; text-align: left; }
+.flip-front h3 { font-size: 17px; font-weight: 700; color: var(--black); margin-bottom: 4px; }
+.flip-front p { font-size: 13px; color: var(--text-muted); }
+.flip-hint {
+  display: block; margin-top: 8px; font-size: 12px;
+  color: var(--gold); font-weight: 700;
+  animation: pulse 1.8s infinite;
+}
+@keyframes pulse {
+  0% { opacity: 0.5; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-2px); }
+  100% { opacity: 0.5; transform: translateY(0); }
+}
+.flip-back {
+  background: var(--black);
+  transform: rotateY(180deg);
+  display: flex; align-items: center; justify-content: center;
+  border: 3px solid var(--gold);
+}
+.flip-back-inner { text-align: center; padding: 24px; color: var(--white); }
+.flip-back-inner p { margin-bottom: 10px; font-size: 15px; }
+.flip-back-inner .quote { font-style: italic; font-size: 13px; color: rgba(255,255,255,0.65); margin-top: 14px; }
+.flip-back-inner strong { color: var(--gold); }
+.flip-card:hover .flip-inner:not(.flip-card.flip .flip-inner) { transform: rotateY(6deg); }
+
+/* ===== BLACK CTA BAND ===== */
+.cta-band {
+  background: var(--black);
+  padding: 80px 5%; text-align: center;
+}
+.cta-band h2 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(28px, 3.5vw, 44px);
+  color: var(--white); margin-bottom: 14px; font-weight: 700;
+}
+.cta-band p { color: rgba(255,255,255,0.65); font-size: 17px; margin-bottom: 36px; max-width: 600px; margin-left: auto; margin-right: auto; }
+.cta-band .note { font-size: 13px; color: rgba(255,255,255,0.4); margin-top: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+
+/* ===== WHY CHOOSE ===== */
+.why-bg { background: var(--white); }
+.why-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px; margin-top: 56px;
+}
+.why-card {
+  background: var(--gray-light); border-radius: var(--radius-lg);
+  padding: 32px 28px;
+  border-bottom: 4px solid var(--gold);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.why-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.why-card h3 { font-family: 'Fraunces', serif; font-size: 20px; color: var(--black); margin-bottom: 12px; }
+.why-card p { font-size: 15px; color: var(--text-muted); line-height: 1.7; }
+.why-icon { font-size: 28px; margin-bottom: 14px; }
+
+/* ===== COMPARISON ===== */
+.comp-bg { background: var(--black); padding: 90px 5%; }
+.comp-bg .section-eyebrow { color: var(--gold); }
+.comp-bg .section-title { color: var(--white); }
+.comp-bg .section-sub { color: rgba(255,255,255,0.55); }
+.comp-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 56px; max-width: 960px; margin-left: auto; margin-right: auto;
+}
+.comp-card {
+  border-radius: var(--radius-lg); padding: 38px 36px;
+}
+.comp-card.us {
+  background: var(--white);
+  position: relative;
+}
+.comp-best {
+  position: absolute; top: -15px; left: 50%;
+  transform: translateX(-50%);
+  background: var(--gold); color: var(--black);
+  font-size: 11px; font-weight: 800; padding: 5px 18px;
+  border-radius: 100px; letter-spacing: 1px; text-transform: uppercase;
+  white-space: nowrap;
+}
+.comp-card.them { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); }
+.comp-card h3 { font-family: 'Fraunces', serif; font-size: 22px; margin-bottom: 28px; }
+.comp-card.us h3 { color: var(--black); }
+.comp-card.them h3 { color: rgba(255,255,255,0.7); }
+.comp-list { list-style: none; }
+.comp-list li {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 10px 0; border-bottom: 1px solid;
+  font-size: 15px;
+}
+.comp-card.us .comp-list li { border-color: var(--gray-mid); color: var(--black); }
+.comp-card.them .comp-list li { border-color: rgba(255,255,255,0.08); color: rgba(255,255,255,0.6); }
+.comp-list li:last-child { border-bottom: none; }
+.li-yes { color: #22aa55; font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.li-no { color: #cc4444; font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+/* ===== FAQ ===== */
+.faq-bg { background: var(--gray-light); }
+.faq-wrap { max-width: 820px; margin: 56px auto 0; }
+.faq-item {
+  background: var(--white); border-radius: var(--radius-lg);
+  margin-bottom: 14px; overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.faq-q {
+  width: 100%; background: none; border: none;
+  padding: 22px 26px; text-align: left;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px; font-weight: 600; color: var(--black);
+  cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  transition: background 0.15s;
+}
+.faq-q:hover { background: #fffbee; }
+.faq-icon {
+  flex-shrink: 0; width: 28px; height: 28px;
+  background: var(--gold); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 700; color: var(--black);
+  transition: transform 0.25s;
+}
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+.faq-a {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.35s ease;
+  font-size: 15px; color: var(--text-muted); line-height: 1.75;
+}
+.faq-a-inner { padding: 0 26px 22px; border-top: 1px solid var(--gray-mid); padding-top: 18px; }
+
+/* ===== ABOUT ===== */
+.about-bg { background: var(--white); }
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: start; margin-top: 56px;
+}
+.about-text p { font-size: 16px; color: var(--text-muted); line-height: 1.8; margin-bottom: 20px; }
+.about-testimonial {
+  background: var(--gray-light); border-left: 4px solid var(--gold);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 20px 22px; margin-top: 28px;
+}
+.about-testimonial p { font-size: 15px; color: #333; font-style: italic; margin-bottom: 8px; }
+.about-testimonial span { font-size: 13px; color: var(--text-light); }
+.maps-col { display: flex; flex-direction: column; gap: 28px; }
+.map-card h4 { font-size: 16px; font-weight: 700; color: var(--black); margin-bottom: 10px; }
+.map-card iframe { border-radius: var(--radius); border: 0; width: 100%; height: 200px; display: block; }
+.map-card p { font-size: 13px; color: var(--text-muted); margin-top: 8px; }
+
+/* ===== STATS ===== */
+.stats-bg { background: var(--gold); padding: 60px 5%; }
+.stats-grid {
+  max-width: 1000px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1px; background: rgba(0,0,0,0.15);
+  border-radius: var(--radius-lg); overflow: hidden;
+}
+.stat-box { background: var(--gold); padding: 40px 20px; text-align: center; }
+.stat-num {
+  font-family: 'Fraunces', serif;
+  font-size: 50px; font-weight: 900;
+  color: var(--black); line-height: 1; margin-bottom: 8px;
+}
+.stat-label { font-size: 14px; color: rgba(0,0,0,0.6); font-weight: 600; }
+
+/* ===== FOOTER ===== */
+.footer-bg { background: var(--black); padding: 70px 5% 32px; }
+.footer-grid {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 50px; padding-bottom: 50px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.footer-brand-name {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 700;
+  color: var(--white); margin-bottom: 14px;
+}
+.footer-desc { font-size: 14px; color: rgba(255,255,255,0.4); line-height: 1.7; margin-bottom: 22px; }
+.footer-contact a {
+  display: flex; align-items: center; gap: 8px;
+  color: rgba(255,255,255,0.55); font-size: 14px;
+  text-decoration: none; margin-bottom: 10px;
+  transition: color 0.2s;
+}
+.footer-contact a:hover { color: var(--gold); }
+.footer-col h4 {
+  font-size: 12px; font-weight: 700; letter-spacing: 1.5px;
+  text-transform: uppercase; color: rgba(255,255,255,0.5);
+  margin-bottom: 18px;
+}
+.footer-col a {
+  display: block; color: rgba(255,255,255,0.45); font-size: 14px;
+  text-decoration: none; margin-bottom: 10px;
+  transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--gold); }
+.footer-col button {
+  display: block; background: none; border: none;
+  color: rgba(255,255,255,0.45); font-size: 14px;
+  cursor: pointer; padding: 0; margin-bottom: 10px;
+  font-family: 'DM Sans', sans-serif;
+  text-align: left;
+  transition: color 0.2s;
+}
+.footer-col button:hover { color: var(--gold); }
+.footer-bottom {
+  max-width: 1200px; margin: 0 auto;
+  padding-top: 28px;
+}
+.footer-partners {
+  display: flex; justify-content: center; gap: 24px;
+  flex-wrap: wrap; margin-bottom: 24px;
+  font-size: 13px; color: rgba(255,255,255,0.35);
+}
+.footer-disc {
+  font-size: 12px; color: rgba(255,255,255,0.25);
+  line-height: 1.6; text-align: center;
+  max-width: 800px; margin: 0 auto 12px;
+}
+.footer-copy { font-size: 13px; color: rgba(255,255,255,0.25); text-align: center; }
+
+/* ===== BUTTONS ===== */
+.btn-primary {
+  background: var(--gold); color: var(--black);
+  padding: 15px 32px; border-radius: 10px;
+  font-size: 16px; font-weight: 700;
+  border: none; cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  text-decoration: none; display: inline-block;
+  transition: all 0.2s;
+  box-shadow: 0 4px 16px rgba(244,180,0,0.35);
+}
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(244,180,0,0.4); }
+.btn-outline-white {
+  padding: 15px 32px; border-radius: 10px;
+  font-size: 15px; font-weight: 600;
+  border: 1.5px solid rgba(255,255,255,0.3);
+  color: white; background: none;
+  cursor: pointer; font-family: 'DM Sans', sans-serif;
+  text-decoration: none; display: inline-block;
+  transition: all 0.2s;
+}
+.btn-outline-white:hover { border-color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.07); }
+
+/* ===== POPUP MODAL ===== */
+.popup-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.82);
+  z-index: 9999;
+  justify-content: center; align-items: center;
+  padding: 20px;
+}
+.popup-overlay.open { display: flex; }
+.popup-box {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 36px 32px;
+  max-width: 560px; width: 100%;
+  position: relative;
+  max-height: 92vh; overflow-y: auto;
+  border-top: 5px solid var(--gold);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+}
+.popup-close {
+  position: absolute; top: 14px; right: 16px;
+  background: none; border: none; cursor: pointer;
+  font-size: 26px; color: var(--text-muted); line-height: 1;
+  font-weight: 300;
+}
+.popup-close:hover { color: var(--black); }
+.popup-box h2 { font-family: 'Fraunces', serif; font-size: 26px; color: var(--black); margin-bottom: 6px; }
+.popup-box p { font-size: 15px; color: var(--text-muted); margin-bottom: 24px; }
+
+/* ===== STICKY BAR ===== */
+.sticky-bar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: var(--black);
+  border-top: 3px solid var(--gold);
+  padding: 14px 5%;
+  display: flex; align-items: center; justify-content: space-between;
+  z-index: 150; gap: 16px;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+.sticky-bar.visible { transform: translateY(0); }
+.sticky-bar p { color: rgba(255,255,255,0.8); font-size: 15px; }
+.sticky-bar strong { color: var(--white); }
+
+/* ===== LEGAL PAGES ===== */
+.legal-page { padding: 80px 5%; background: var(--white); }
+.legal-inner { max-width: 820px; margin: 0 auto; }
+.legal-inner h1 { font-family: 'Fraunces', serif; font-size: 40px; color: var(--black); margin-bottom: 8px; font-weight: 700; }
+.legal-date { font-size: 14px; color: var(--text-muted); margin-bottom: 40px; padding-bottom: 24px; border-bottom: 2px solid var(--gold); }
+.legal-inner h2 { font-family: 'Fraunces', serif; font-size: 22px; color: var(--black); margin: 36px 0 12px; font-weight: 700; }
+.legal-inner p { font-size: 15px; color: #444; line-height: 1.8; margin-bottom: 16px; }
+.legal-inner ul { padding-left: 20px; margin-bottom: 16px; }
+.legal-inner ul li { font-size: 15px; color: #444; line-height: 1.8; margin-bottom: 6px; }
+.legal-back {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--gold); color: var(--black);
+  padding: 10px 22px; border-radius: 8px;
+  font-weight: 700; font-size: 14px;
+  border: none; cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  margin-bottom: 40px;
+  transition: background 0.2s;
+}
+.legal-back:hover { background: var(--gold-light); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero::before { width: 100%; height: 50%; top: auto; bottom: 0; clip-path: none; opacity: 0.12; }
+  .hero-form-side { display: none; }
+  .steps-row { grid-template-columns: 1fr; }
+  .step { border-right: none; border-bottom: 1.5px solid var(--gray-mid); }
+  .step:last-child { border-bottom: none; }
+  .comp-grid { grid-template-columns: 1fr; }
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .trust-inner { gap: 14px; }
+  .trust-divider { display: none; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .sticky-bar p { font-size: 13px; }
+  nav .nav-phone { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="showPage('main')">
+      <div class="nav-logo-icon">🌰</div>
+      <div class="nav-logo-text">
+        Acorn House Acquisition
+        <span>Cash Home Buyers · FL & NC</span>
+      </div>
+    </div>
+    <div class="nav-right">
+      <a href="tel:+17869828464" class="nav-phone">📞 (786) 982-8464</a>
+      <button class="nav-cta" onclick="openPopup()">Get Cash Offer</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ================================================ -->
+<!--                  MAIN PAGE                       -->
+<!-- ================================================ -->
+<div id="page-main" class="page active">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge"><span class="hero-badge-dot"></span> 100+ Homes Closed · FL & NC</div>
+      <h1>Sell Your House<br><span class="accent">Fast & As-Is.</span><br>Zero Stress.</h1>
+      <p class="hero-sub">No repairs. No fees. No commissions. Fair cash offer in 24 hours — close in as little as <strong style="color:var(--gold)">7 days</strong>.</p>
+      <div class="hero-checks">
+        <div class="hero-check"><div class="hero-check-icon">✓</div> No Repairs Needed</div>
+        <div class="hero-check"><div class="hero-check-icon">✓</div> Close in as Little as 7 Days</div>
+        <div class="hero-check"><div class="hero-check-icon">✓</div> We Cover All Closing Costs</div>
+        <div class="hero-check"><div class="hero-check-icon">✓</div> Zero Fees or Commissions</div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn-hero-primary" onclick="openPopup()">Get My Free Cash Offer</button>
+        <a href="tel:+17869828464" class="btn-hero-ghost">📞 (786) 982-8464</a>
+      </div>
+      <div class="hero-testimonial">
+        <p>"Acorn made everything simple. No repairs, no stress — we closed in 10 days."</p>
+        <span>— Sarah M., North Carolina</span>
+      </div>
+    </div>
+
+    <!-- HERO FORM (right side, desktop only) -->
+    <div class="hero-form-side">
+      <div class="hero-form-card" id="offer-form">
+        <div class="form-title">Get Your Cash Offer</div>
+        <p class="form-sub">Free. No obligation. Answer within 24–48 hours.</p>
+        <script src="https://webforms.closeiocdn.com/webforms.js" type="module" defer></script>
+        <close-form id="form_032rFzZ3OYlehOHmS6NN9e"></close-form>
+        <p class="form-disclaimer">No spam. No pressure. Your information is kept private and secure.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-inner">
+    <div class="trust-item">🏢 Licensed Title Companies</div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">⚡ Close in 7 Days</div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">💰 Zero Fees or Commissions</div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">✅ 100+ Homes Closed</div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">📍 Florida &amp; North Carolina</div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how-bg">
+  <div class="container">
+    <span class="section-eyebrow">Simple Process</span>
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-sub">Simple, transparent, and designed to make selling easy — on your timeline.</p>
+    <div class="steps-row">
+      <div class="step">
+        <span class="step-badge">STEP 1</span>
+        <span class="step-num">01</span>
+        <h3>Submit Your Info</h3>
+        <p>Fill out the short form or give us a call. A few basic details is all we need to get started — no inspection, no commitment.</p>
+      </div>
+      <div class="step">
+        <span class="step-badge">STEP 2</span>
+        <span class="step-num">02</span>
+        <h3>Get Your Offer</h3>
+        <p>We review your property and send a fair, no-pressure cash offer within 24–48 hours. Clear number, no games.</p>
+      </div>
+      <div class="step">
+        <span class="step-badge">STEP 3</span>
+        <span class="step-num">03</span>
+        <h3>Close On Your Timeline</h3>
+        <p>You pick the closing date. We handle all the paperwork, title work, and coordination from start to finish.</p>
+      </div>
+    </div>
+    <div class="how-trust">
+      <p>We work with <strong>trusted title companies</strong> and experienced <strong>transaction coordinators</strong> to ensure every closing is handled professionally, legally, and smoothly.</p>
+    </div>
+    <div class="how-cta">
+      <button class="btn-primary" onclick="openPopup()">Get Your Offer Now</button>
+    </div>
+  </div>
+</section>
+
+<!-- SITUATIONS / FLIP CARDS -->
+<section class="cards-bg">
+  <div class="container">
+    <span class="section-eyebrow">We Solve Real Problems</span>
+    <h2 class="section-title">Situations We Help Solve</h2>
+    <p class="section-sub">Tap a card to see how we help — whatever your situation, we have a solution.</p>
+    <div class="flip-grid">
+
+      <div onclick="this.classList.toggle('flip')" class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="img" style="background-image:url('https://i.imgur.com/XA40fJG.jpg')"></div>
+            <div class="content">
+              <h3>Facing Foreclosure</h3>
+              <p>Behind on payments</p>
+              <span class="flip-hint">↻ Tap to flip</span>
+            </div>
+          </div>
+          <div class="flip-back"><div class="flip-back-inner">
+            <p><strong>Closed in 7–10 Days</strong></p>
+            <p><strong>Stopped Foreclosure</strong></p>
+            <p class="quote">"They helped us avoid losing the house."</p>
+          </div></div>
+        </div>
+      </div>
+
+      <div onclick="this.classList.toggle('flip')" class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="img" style="background-image:url('https://i.imgur.com/6A1bvT7.jpg')"></div>
+            <div class="content">
+              <h3>Inherited Property</h3>
+              <p>Probate situations</p>
+              <span class="flip-hint">↻ Tap to flip</span>
+            </div>
+          </div>
+          <div class="flip-back"><div class="flip-back-inner">
+            <p><strong>No Repairs Needed</strong></p>
+            <p><strong>We Handle the Paperwork</strong></p>
+            <p class="quote">"Made a difficult situation simple."</p>
+          </div></div>
+        </div>
+      </div>
+
+      <div onclick="this.classList.toggle('flip')" class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="img" style="background-image:url('https://i.imgur.com/zpAJpzX.jpg')"></div>
+            <div class="content">
+              <h3>Divorce Situations</h3>
+              <p>Need fast resolution</p>
+              <span class="flip-hint">↻ Tap to flip</span>
+            </div>
+          </div>
+          <div class="flip-back"><div class="flip-back-inner">
+            <p><strong>Fast Sale</strong></p>
+            <p><strong>Fair Agreement</strong></p>
+            <p class="quote">"Helped us move forward quickly."</p>
+          </div></div>
+        </div>
+      </div>
+
+      <div onclick="this.classList.toggle('flip')" class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="img" style="background-image:url('https://i.imgur.com/WKHwho2.jpg')"></div>
+            <div class="content">
+              <h3>No Equity</h3>
+              <p>Owe close to value</p>
+              <span class="flip-hint">↻ Tap to flip</span>
+            </div>
+          </div>
+          <div class="flip-back"><div class="flip-back-inner">
+            <p><strong>Creative Solutions</strong></p>
+            <p><strong>Loan Takeover Options</strong></p>
+            <p class="quote">"We didn't think selling was possible."</p>
+          </div></div>
+        </div>
+      </div>
+
+      <div onclick="this.classList.toggle('flip')" class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="img" style="background-image:url('https://i.imgur.com/h4XLm7i.jpg')"></div>
+            <div class="content">
+              <h3>On Market, No Offers</h3>
+              <p>Property not selling</p>
+              <span class="flip-hint">↻ Tap to flip</span>
+            </div>
+          </div>
+          <div class="flip-back"><div class="flip-back-inner">
+            <p><strong>As-Is Purchase</strong></p>
+            <p><strong>No Commissions</strong></p>
+            <p class="quote">"Solved what the market couldn't."</p>
+          </div></div>
+        </div>
+      </div>
+
+      <div onclick="this.classList.toggle('flip')" class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="img" style="background-image:url('https://i.imgur.com/eq1NDve.jpg')"></div>
+            <div class="content">
+              <h3>Vacant Property</h3>
+              <p>Maintenance issues</p>
+              <span class="flip-hint">↻ Tap to flip</span>
+            </div>
+          </div>
+          <div class="flip-back"><div class="flip-back-inner">
+            <p><strong>No Cleanup Needed</strong></p>
+            <p><strong>Quick Close</strong></p>
+            <p class="quote">"Took a burden off our hands."</p>
+          </div></div>
+        </div>
+      </div>
+
+      <div onclick="this.classList.toggle('flip')" class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="img" style="background-image:url('https://i.imgur.com/FnTEMWv.jpg')"></div>
+            <div class="content">
+              <h3>Fire Damage</h3>
+              <p>Need fast solution</p>
+              <span class="flip-hint">↻ Tap to flip</span>
+            </div>
+          </div>
+          <div class="flip-back"><div class="flip-back-inner">
+            <p><strong>As-Is Purchase</strong></p>
+            <p><strong>No Repairs Needed</strong></p>
+            <p class="quote">"We handle the damage and close fast."</p>
+          </div></div>
+        </div>
+      </div>
+
+      <div onclick="this.classList.toggle('flip')" class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="img" style="background-image:url('https://i.imgur.com/ZkIwOri.jpg')"></div>
+            <div class="content">
+              <h3>Probate Property</h3>
+              <p>Inherited, need to sell</p>
+              <span class="flip-hint">↻ Tap to flip</span>
+            </div>
+          </div>
+          <div class="flip-back"><div class="flip-back-inner">
+            <p><strong>We Handle Probate</strong></p>
+            <p><strong>No Commissions</strong></p>
+            <p class="quote">"No hassle during a difficult time."</p>
+          </div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BLACK CTA BAND -->
+<div class="cta-band">
+  <h2>Get Your Cash Offer Today</h2>
+  <p>No obligation. No pressure. Just a simple, fair offer in 24–48 hours. We buy at a discount, handle all repairs, and take on all the risk — so you can move on without hassle.</p>
+  <button class="btn-primary" onclick="openPopup()">Get My Cash Offer Now</button>
+  <p class="note">No fees · No repairs · We cover closing costs</p>
+</div>
+
+<!-- STATS -->
+<div class="stats-bg">
+  <div class="stats-grid">
+    <div class="stat-box">
+      <div class="stat-num">100+</div>
+      <div class="stat-label">Homes Closed</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">7</div>
+      <div class="stat-label">Days Min to Close</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">$0</div>
+      <div class="stat-label">Fees or Commissions</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">24h</div>
+      <div class="stat-label">Offer Turnaround</div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY CHOOSE ACORN -->
+<section class="why-bg">
+  <div class="container">
+    <span class="section-eyebrow">Why Choose Us</span>
+    <h2 class="section-title">Why Homeowners Choose Acorn</h2>
+    <p class="section-sub">We make selling simple, fast, and completely stress-free.</p>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">⚡</div>
+        <h3>Fast Closings</h3>
+        <p>Close in as little as 7 days — or on whatever timeline works best for you.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🔧</div>
+        <h3>No Repairs Needed</h3>
+        <p>We buy houses as-is. No cleaning, no fixing, no preparing. Leave it exactly as it is.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">💰</div>
+        <h3>Zero Fees</h3>
+        <p>No commissions. No hidden costs. What we offer is exactly what you receive at closing.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🏛️</div>
+        <h3>Trusted Process</h3>
+        <p>We work exclusively with licensed title companies to ensure every closing is secure and professional.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<div class="comp-bg">
+  <div class="container">
+    <span class="section-eyebrow">The Smarter Way to Sell</span>
+    <h2 class="section-title">Why Sell Your House Directly To Us?</h2>
+    <p class="section-sub">A faster, simpler way to sell without fees, repairs, or stress.</p>
+    <div class="comp-grid">
+      <div class="comp-card us">
+        <div class="comp-best">✦ RECOMMENDED</div>
+        <h3>Sell Directly To Acorn</h3>
+        <ul class="comp-list">
+          <li><span class="li-yes">✓</span> Fair cash offer within 24 hours</li>
+          <li><span class="li-yes">✓</span> Close in as little as 7–21 days</li>
+          <li><span class="li-yes">✓</span> Zero agent fees or commissions</li>
+          <li><span class="li-yes">✓</span> We pay ALL closing costs</li>
+          <li><span class="li-yes">✓</span> Buy as-is — no repairs needed</li>
+          <li><span class="li-yes">✓</span> No showings or open houses</li>
+          <li><span class="li-yes">✓</span> Creative solutions for tough situations</li>
+        </ul>
+      </div>
+      <div class="comp-card them">
+        <h3>Listing With an Agent</h3>
+        <ul class="comp-list">
+          <li><span class="li-no">✗</span> Can take months to sell</li>
+          <li><span class="li-no">✗</span> Deals can fall through at any time</li>
+          <li><span class="li-no">✗</span> 5%–6% commissions and fees</li>
+          <li><span class="li-no">✗</span> You may also pay buyer's closing costs</li>
+          <li><span class="li-no">✗</span> Repairs and inspections required</li>
+          <li><span class="li-no">✗</span> Constant showings and disruptions</li>
+          <li><span class="li-no">✗</span> Not designed for complex situations</li>
+        </ul>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:44px;">
+      <button class="btn-primary" onclick="openPopup()">Get My Cash Offer Now</button>
+      <p style="color:rgba(255,255,255,0.35);margin-top:12px;font-size:13px;">No obligation. No pressure. Just a fair offer.</p>
+    </div>
+    <!-- Testimonial -->
+    <div style="max-width:540px;margin:40px auto 0;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:24px;">
+      <p style="color:rgba(255,255,255,0.75);font-size:15px;font-style:italic;margin-bottom:10px;">"My experience on the market was frustrating. Acorn gave me a fair cash offer within 24 hours and handled everything. We closed quickly with no hassle."</p>
+      <p style="color:rgba(255,255,255,0.35);font-size:13px;">— Sarah M., North Carolina</p>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section class="faq-bg">
+  <div class="container">
+    <span class="section-eyebrow">Got Questions?</span>
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <div class="faq-wrap">
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          How does your process work?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">
+          Our process is simple and stress-free. You provide basic information about your property, we evaluate it, and present you with a clear offer. If you decide to move forward, we handle everything through a licensed title company and coordinate the entire closing process from start to finish.
+        </div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Do I need to make any repairs or clean the property?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">
+          No. We purchase properties in their current condition. There is no need to make repairs, clean, or prepare the home in any way. Leave it exactly as it is.
+        </div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          How quickly can you close?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">
+          We can typically close in as little as 7 days, but we can also adjust the timeline to match your needs. You pick the date that works best for you.
+        </div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What if I have little or no equity in the property?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">
+          We may still be able to help. In certain situations, we purchase properties <strong>subject to the existing mortgage</strong>, meaning we take ownership and continue making the payments so you can move on without bringing money to closing.
+        </div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          How do I know your company is legitimate?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">
+          We operate through licensed title companies and follow a standard, transparent closing process. Everything is fully documented and handled professionally so you can move forward with complete confidence.
+        </div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What makes your company different?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">
+          We focus on clear communication, reliable execution, and solutions that actually work. We don't make offers we can't follow through on — our goal is a smooth, predictable experience from start to finish. Over 100 transactions and counting.
+        </div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-bg">
+  <div class="container">
+    <span class="section-eyebrow">About Us</span>
+    <h2 class="section-title">About Acorn House Acquisition</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>We are a group of real estate investors helping homeowners sell their properties quickly and without stress.</p>
+        <p>We buy houses using both <strong>cash offers</strong> and <strong>creative solutions</strong>, depending on what works best for your situation.</p>
+        <p>Our main markets are <strong>Florida and North Carolina</strong>, where we have helped multiple homeowners successfully sell their properties and move forward.</p>
+        <p>Our team includes highly trained and professional <strong>transaction coordinators</strong> who make sure everything is handled properly from start to finish. We have been operating in this business for many years and have closed over <strong>100 transactions</strong>.</p>
+        <div class="about-testimonial">
+          <p>"We didn't have much equity and couldn't sell the traditional way. Acorn worked out a solution by taking over the payments, and we were able to move on without bringing money to closing."</p>
+          <span>— Michael R., Florida</span>
+        </div>
+      </div>
+      <div class="maps-col">
+        <div class="map-card">
+          <h4>🏢 Florida Office</h4>
+          <iframe src="https://www.google.com/maps?q=5342+Clark+Rd+%23+1273+Sarasota+FL+34233&output=embed" loading="lazy"></iframe>
+          <p>5342 Clark Rd #1273, Sarasota, FL 34233</p>
+        </div>
+        <div class="map-card">
+          <h4>🏢 North Carolina Office</h4>
+          <iframe src="https://www.google.com/maps?q=19825-B+North+Cove+Rd+%231041+Cornelius+NC+28031&output=embed" loading="lazy"></iframe>
+          <p>19825-B North Cove Rd #1041, Cornelius, NC 28031</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<div class="cta-band">
+  <h2>Ready to Sell? Let's Talk.</h2>
+  <p>No obligation. No pressure. Just a simple, fair offer in 24–48 hours.</p>
+  <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+    <button class="btn-primary" onclick="openPopup()">Get My Cash Offer Now</button>
+    <a href="tel:+17869828464" class="btn-outline-white">📞 (786) 982-8464</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer-bg">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">Acorn House Acquisition</div>
+      <p class="footer-desc">Helping homeowners in Florida and North Carolina sell quickly, easily, and without stress. Real investors. Real solutions.</p>
+      <div class="footer-contact">
+        <a href="tel:+17869828464">📞 (786) 982-8464</a>
+        <a href="mailto:info@acornhouseacquisition.com">✉️ info@acornhouseacquisition.com</a>
+        <a href="#">🌐 acornhouseacquisition.com</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <a href="#" onclick="scrollToTop()">Home</a>
+      <a href="#offer-form">How It Works</a>
+      <a href="#">About Us</a>
+      <a href="#">FAQ</a>
+    </div>
+    <div class="footer-col">
+      <h4>Service Areas</h4>
+      <a href="#">North Carolina</a>
+      <a href="#">Florida</a>
+      <a href="#">Texas</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <button onclick="showPage('privacy')">Privacy Policy</button>
+      <button onclick="showPage('terms')">Terms of Service</button>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-partners">
+      <span>🏢 Licensed Title Companies</span>
+      <span>⚖️ Real Estate Attorneys</span>
+      <span>📄 Transaction Coordinators</span>
+      <span>🧑‍💻 RE Agents</span>
+      <span>🏦 Lending Partners</span>
+    </div>
+    <p class="footer-disc">Acorn House Acquisition is a real estate investment company and does not represent homeowners as a licensed real estate broker. We purchase properties directly or may assign contracts to affiliated buyers. All offers are subject to property evaluation, condition, and market factors. We are direct buyers and may purchase properties at a discount, allowing us to resell or renovate for profit.</p>
+    <p class="footer-disc" style="margin-top:8px;">By submitting your information, you agree to receive calls, text messages, and emails. Message and data rates may apply. Reply STOP to unsubscribe.</p>
+    <p class="footer-copy" style="margin-top:20px;">© 2026 Acorn House Acquisition. All rights reserved.</p>
+  </div>
+</div>
+
+</div><!-- end page-main -->
+
+
+<!-- ================================================ -->
+<!--               PRIVACY POLICY PAGE                -->
+<!-- ================================================ -->
+<div id="page-privacy" class="page">
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="showPage('main')">
+      <div class="nav-logo-icon">🌰</div>
+      <div class="nav-logo-text">Acorn House Acquisition<span>Cash Home Buyers · FL & NC</span></div>
+    </div>
+    <div class="nav-right">
+      <button class="nav-cta" onclick="showPage('main')">← Back to Home</button>
+    </div>
+  </div>
+</nav>
+<div class="legal-page">
+  <div class="legal-inner">
+    <button class="legal-back" onclick="showPage('main')">← Back to Home</button>
+    <h1>Privacy Policy</h1>
+    <p class="legal-date">Last Updated: January 1, 2026 · Acorn House Acquisition LLC</p>
+
+    <h2>1. Introduction</h2>
+    <p>Acorn House Acquisition LLC ("Company," "we," "us," or "our") operates the website acornhouseacquisition.com. This Privacy Policy explains how we collect, use, disclose, and protect your personal information when you visit our website or submit your information through our forms.</p>
+    <p>By using our website or submitting your information, you agree to the collection and use of information in accordance with this policy.</p>
+
+    <h2>2. Information We Collect</h2>
+    <p>We collect the following types of information:</p>
+    <ul>
+      <li><strong>Personal Identification Information:</strong> Name, email address, phone number, and property address when you submit a form or contact us.</li>
+      <li><strong>Property Information:</strong> Details about the property you wish to sell, including address, condition, and circumstances of sale.</li>
+      <li><strong>Usage Data:</strong> Information about how you access and use our website, including IP address, browser type, pages visited, and time spent on pages.</li>
+      <li><strong>Communication Data:</strong> Records of communications between you and our team, including calls, emails, and text messages.</li>
+    </ul>
+
+    <h2>3. How We Use Your Information</h2>
+    <p>We use the information we collect for the following purposes:</p>
+    <ul>
+      <li>To contact you about your property and provide a cash offer</li>
+      <li>To communicate with you via phone, email, or text message regarding your inquiry</li>
+      <li>To improve our website and services</li>
+      <li>To comply with legal obligations</li>
+      <li>To send relevant marketing communications (you may opt out at any time)</li>
+    </ul>
+
+    <h2>4. Text Message Communications</h2>
+    <p>By submitting your phone number, you consent to receive text messages from Acorn House Acquisition LLC. We may send up to 5 messages per month. Message and data rates may apply. You may opt out at any time by replying <strong>STOP</strong> to any message. For help, reply <strong>HELP</strong> or contact us at (786) 982-8464.</p>
+
+    <h2>5. Sharing Your Information</h2>
+    <p>We do not sell your personal information. We may share your information with:</p>
+    <ul>
+      <li><strong>Affiliated Buyers:</strong> In cases where we assign your contract to an affiliated real estate buyer.</li>
+      <li><strong>Service Providers:</strong> Licensed title companies, real estate attorneys, and transaction coordinators involved in the closing process.</li>
+      <li><strong>Legal Requirements:</strong> When required by law or to protect our legal rights.</li>
+    </ul>
+
+    <h2>6. Data Security</h2>
+    <p>We implement commercially reasonable security measures to protect your personal information. However, no method of transmission over the internet or electronic storage is 100% secure. We cannot guarantee absolute security of your data.</p>
+
+    <h2>7. Your Rights</h2>
+    <p>Depending on your state of residence, you may have the right to:</p>
+    <ul>
+      <li>Access the personal information we hold about you</li>
+      <li>Request correction of inaccurate information</li>
+      <li>Request deletion of your personal information</li>
+      <li>Opt out of marketing communications at any time</li>
+    </ul>
+    <p>To exercise any of these rights, contact us at info@acornhouseacquisition.com.</p>
+
+    <h2>8. Cookies</h2>
+    <p>Our website may use cookies and similar tracking technologies to improve your browsing experience and analyze site traffic. You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent.</p>
+
+    <h2>9. Third-Party Links</h2>
+    <p>Our website may contain links to third-party websites. We are not responsible for the privacy practices or content of those sites. We encourage you to review the privacy policies of any third-party sites you visit.</p>
+
+    <h2>10. Children's Privacy</h2>
+    <p>Our services are not directed to individuals under the age of 18. We do not knowingly collect personal information from minors. If you believe a minor has submitted information to us, please contact us immediately.</p>
+
+    <h2>11. Changes to This Policy</h2>
+    <p>We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new policy on this page with an updated effective date. Continued use of our website after changes constitutes your acceptance of the updated policy.</p>
+
+    <h2>12. Contact Us</h2>
+    <p>If you have any questions about this Privacy Policy, please contact us:</p>
+    <ul>
+      <li><strong>Email:</strong> info@acornhouseacquisition.com</li>
+      <li><strong>Phone:</strong> (786) 982-8464</li>
+      <li><strong>Florida:</strong> 5342 Clark Rd #1273, Sarasota, FL 34233</li>
+      <li><strong>North Carolina:</strong> 19825-B North Cove Rd #1041, Cornelius, NC 28031</li>
+    </ul>
+
+    <button class="legal-back" onclick="showPage('main')" style="margin-top:40px;">← Back to Home</button>
+  </div>
+</div>
+</div><!-- end page-privacy -->
+
+
+<!-- ================================================ -->
+<!--             TERMS OF SERVICE PAGE                -->
+<!-- ================================================ -->
+<div id="page-terms" class="page">
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="showPage('main')">
+      <div class="nav-logo-icon">🌰</div>
+      <div class="nav-logo-text">Acorn House Acquisition<span>Cash Home Buyers · FL & NC</span></div>
+    </div>
+    <div class="nav-right">
+      <button class="nav-cta" onclick="showPage('main')">← Back to Home</button>
+    </div>
+  </div>
+</nav>
+<div class="legal-page">
+  <div class="legal-inner">
+    <button class="legal-back" onclick="showPage('main')">← Back to Home</button>
+    <h1>Terms of Service</h1>
+    <p class="legal-date">Last Updated: January 1, 2026 · Acorn House Acquisition LLC</p>
+
+    <h2>1. Acceptance of Terms</h2>
+    <p>By accessing or using the website acornhouseacquisition.com, or by submitting your information through our contact forms, you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use our website.</p>
+
+    <h2>2. About Our Services</h2>
+    <p>Acorn House Acquisition LLC is a real estate investment company. We purchase residential properties directly from homeowners in Florida, North Carolina, and other select markets. We are not licensed real estate brokers and do not represent homeowners in agency capacities.</p>
+    <p>Our services include:</p>
+    <ul>
+      <li>Evaluating properties for potential purchase</li>
+      <li>Providing no-obligation cash offers to homeowners</li>
+      <li>Facilitating real estate transactions through licensed title companies</li>
+      <li>Offering creative financing solutions where applicable</li>
+    </ul>
+
+    <h2>3. No Representation or Agency</h2>
+    <p>Acorn House Acquisition LLC does not act as a real estate agent, broker, or representative for sellers. Our offers are made in our capacity as a direct buyer. Sellers are encouraged to consult with their own licensed real estate professionals, attorneys, or financial advisors before entering into any agreement.</p>
+
+    <h2>4. Offers and Transactions</h2>
+    <p>All cash offers made by Acorn House Acquisition LLC are:</p>
+    <ul>
+      <li>Subject to property inspection and evaluation</li>
+      <li>Subject to title review and clearance</li>
+      <li>Subject to market conditions at the time of closing</li>
+      <li>Non-binding until a formal purchase agreement is signed by both parties</li>
+    </ul>
+    <p>We may purchase properties directly or assign contracts to affiliated buyers. We buy properties at a discount to account for repairs, carrying costs, and resale risks. All transactions are conducted through licensed title companies.</p>
+
+    <h2>5. Subject-To Transactions</h2>
+    <p>In certain situations, we may offer to purchase a property "subject to" the existing mortgage. This means we take ownership of the property while the existing mortgage remains in the seller's name. Sellers should fully understand the implications of this arrangement, including that they remain legally responsible for the mortgage until it is paid off or refinanced. We strongly recommend consulting with a real estate attorney before entering into any subject-to transaction.</p>
+
+    <h2>6. Communications Consent</h2>
+    <p>By submitting your information through our website, you consent to be contacted by Acorn House Acquisition LLC via phone, email, and/or text message regarding your property inquiry. You may opt out of text message communications at any time by replying STOP. Message and data rates may apply.</p>
+
+    <h2>7. Website Use</h2>
+    <p>You agree to use our website only for lawful purposes and in accordance with these Terms. You agree not to:</p>
+    <ul>
+      <li>Use the website in any way that violates applicable federal, state, or local laws</li>
+      <li>Transmit any unsolicited or unauthorized advertising or promotional material</li>
+      <li>Attempt to gain unauthorized access to any part of the website</li>
+      <li>Use any automated means to access or scrape the website</li>
+    </ul>
+
+    <h2>8. Disclaimer of Warranties</h2>
+    <p>Our website and services are provided "as is" and "as available" without any warranties of any kind, either express or implied. We do not warrant that the website will be uninterrupted, error-free, or free of viruses or other harmful components.</p>
+
+    <h2>9. Limitation of Liability</h2>
+    <p>To the fullest extent permitted by law, Acorn House Acquisition LLC shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of our website or services, even if we have been advised of the possibility of such damages.</p>
+
+    <h2>10. Indemnification</h2>
+    <p>You agree to indemnify and hold harmless Acorn House Acquisition LLC, its members, employees, and agents from any claims, damages, liabilities, costs, and expenses arising from your use of our website or your breach of these Terms.</p>
+
+    <h2>11. Governing Law</h2>
+    <p>These Terms of Service shall be governed by and construed in accordance with the laws of the State of Florida, without regard to its conflict of law provisions. Any disputes arising under these terms shall be subject to the exclusive jurisdiction of the courts located in Sarasota County, Florida.</p>
+
+    <h2>12. Changes to Terms</h2>
+    <p>We reserve the right to modify these Terms of Service at any time. Changes will be effective upon posting to the website. Your continued use of the website after any changes constitutes your acceptance of the new terms.</p>
+
+    <h2>13. Contact Us</h2>
+    <p>If you have any questions about these Terms of Service, please contact us:</p>
+    <ul>
+      <li><strong>Email:</strong> info@acornhouseacquisition.com</li>
+      <li><strong>Phone:</strong> (786) 982-8464</li>
+      <li><strong>Florida:</strong> 5342 Clark Rd #1273, Sarasota, FL 34233</li>
+      <li><strong>North Carolina:</strong> 19825-B North Cove Rd #1041, Cornelius, NC 28031</li>
+    </ul>
+
+    <button class="legal-back" onclick="showPage('main')" style="margin-top:40px;">← Back to Home</button>
+  </div>
+</div>
+</div><!-- end page-terms -->
+
+
+<!-- ================================================ -->
+<!--                GLOBAL POPUP FORM                 -->
+<!-- ================================================ -->
+<div id="globalPopup" class="popup-overlay" onclick="handleOverlayClick(event)">
+  <div class="popup-box">
+    <button class="popup-close" onclick="closePopup()">×</button>
+    <h2>Get Your Cash Offer</h2>
+    <p>Free. No obligation. We'll be in touch within 24–48 hours.</p>
+    <script src="https://webforms.closeiocdn.com/webforms.js" type="module" crossorigin="anonymous" defer></script>
+    <close-form id="form_032rFzZ3OYlehOHmS6NN9e"></close-form>
+    <p class="form-disclaimer">No spam. No pressure. Your information is kept private.</p>
+  </div>
+</div>
+
+<!-- STICKY BAR -->
+<div class="sticky-bar" id="stickyBar">
+  <p><strong>Ready to sell?</strong> Get a free cash offer — no fees, no repairs, no stress.</p>
+  <button class="btn-primary" style="font-size:14px;padding:11px 24px;" onclick="openPopup()">Get My Offer →</button>
+</div>
+
+
+<!-- ================================================ -->
+<!--                   SCRIPTS                        -->
+<!-- ================================================ -->
+<script>
+// ---- Page navigation ----
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ---- Popup ----
+function openPopup() {
+  document.getElementById('globalPopup').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closePopup() {
+  document.getElementById('globalPopup').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('globalPopup')) closePopup();
+}
+
+// Auto-open after 12 seconds
+let autoOpened = false;
+setTimeout(() => {
+  if (!autoOpened) { openPopup(); autoOpened = true; }
+}, 12000);
+
+// ---- Sticky bar ----
+window.addEventListener('scroll', () => {
+  const bar = document.getElementById('stickyBar');
+  if (window.scrollY > 700) bar.classList.add('visible');
+  else bar.classList.remove('visible');
+});
+
+// ---- FAQ ----
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => {
+    i.classList.remove('open');
+    i.querySelector('.faq-a').style.maxHeight = null;
+  });
+  if (!isOpen) {
+    item.classList.add('open');
+    item.querySelector('.faq-a').style.maxHeight = item.querySelector('.faq-a').scrollHeight + 'px';
+  }
+}
+
+// ---- Flip card nudge on load ----
+window.addEventListener('load', () => {
+  const cards = document.querySelectorAll('.flip-card');
+  cards.forEach((card, i) => {
+    setTimeout(() => {
+      card.classList.add('flip');
+      setTimeout(() => card.classList.remove('flip'), 800);
+    }, i * 200);
+  });
+});
+
+function scrollToTop() { window.scrollTo(0,0); }
+</script>
+
+</body>
+</html>
